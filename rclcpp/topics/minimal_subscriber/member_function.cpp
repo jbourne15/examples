@@ -26,6 +26,7 @@ public:
   MinimalSubscriber()
   : Node("minimal_subscriber")
   {
+    RCLCPP_INFO(this->get_logger(), "Minimal subscriber started: reed7k2");
     subscription_ = this->create_subscription<std_msgs::msg::String>(
       "topic", 10, std::bind(&MinimalSubscriber::topic_callback, this, _1));
   }
